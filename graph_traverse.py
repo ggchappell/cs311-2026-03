@@ -218,12 +218,14 @@ def add_edge(adj_lists, a, b):
 
     # Insert b in adj list for vertex a; find spot with Binary Search.
     insert_pt = bisect.bisect_left(adj_lists[a], b)
-    assert insert_pt == len(adj_lists[a]) or adj_lists[a][insert_pt] != b
+    assert (insert_pt == len(adj_lists[a])
+         or adj_lists[a][insert_pt] != b)
     adj_lists[a].insert(insert_pt, b)
 
     # Insert a in adj list for vertex b; find spot with Binary Search.
     insert_pt = bisect.bisect_left(adj_lists[b], a)
-    assert insert_pt == len(adj_lists[b]) or adj_lists[b][insert_pt] != a
+    assert (insert_pt == len(adj_lists[b])
+         or adj_lists[b][insert_pt] != a)
     adj_lists[b].insert(insert_pt, a)
 
 
