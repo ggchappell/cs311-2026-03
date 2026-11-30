@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# heap_algs_main.cpp
+# heap_algs_main.py
 # Glenn G. Chappell
 # 2026-11-03
 """Simple main program for Heap algorithms.
