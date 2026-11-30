@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-# prim.py  UNFINISHED
+# prim.py
 # Glenn G. Chappell
-# 2024-11-29
+# Started: 2024-11-29
+# Updated: 2024-11-30
 """Prim's Algorithm.
 For CS 311 Fall 2026
 """
+
+
+import heapq  # For .heappush, .heappop
 
 
 # CONVENTIONS
@@ -40,8 +44,74 @@ def prim(adj_lists, wt_matrix, start):
     """Weighted graph & start vert -> min spanning tree; use Prim's Alg.
     """
 
-    return []  # DUMMY
-    # TODO: WRITE THIS!!!
+    class _Edge:
+        """Internal-use class for holding a graph edge.
+        Has a comparison function appropriate for use in a Priority
+        Queue whose front item is the Edge of least weight.
+        """
+
+        def __init__(self, a, b):
+            """Create Edge given its endpoints."""
+
+            self.a = a
+            self.b = b
+
+        def __lt__(self, other):
+            """Comparison for Priority Queue."""
+
+            wt_self = wt_matrix[self.a][self.b]
+            assert wt_self != NO_EDGE
+            wt_other = wt_matrix[other.a][other.b]
+            assert wt_other != NO_EDGE
+            return wt_self < wt_other
+
+    assert isinstance(adj_lists, list)
+    V = len(adj_lists)  # Number of vertices in graph
+
+    assert isinstance(wt_matrix, list)
+    assert len(wt_matrix) == V
+    for row in wt_matrix:
+        assert isinstance(row, list)
+        assert len(row) == V
+    assert isinstance(start, int)
+    assert 0 <= start < V
+
+    # Set up data
+    reachable = [ False for _ in range(V) ]
+               # Is each vertex reachable?
+    tree = []  # Edges in tree; each is a tuple of vertices: (a, b)
+    pq = []    # Priority Queue of edges; front edge has least weight
+
+    # NOW THE ACTUAL ALGORITHM
+
+    # Handle start vertex
+    reachable[start] = True
+    for nbr in adj_lists[start]:
+        if not reachable[nbr]:
+            heapq.heappush(pq, _Edge(start, nbr))
+
+    # Repeat until done with all edges
+    while pq:
+        # We want least-weight edge from reachable to not-reachable
+        e = heapq.heappop(pq)
+
+        # Check "far" endpoint of edge. Reachable?
+        u = e.b
+        if reachable[u]:
+            continue
+
+        # Handle new edge (e) & its "far" vertex (u)
+        tree.append((e.a, e.b))
+        if len(tree)+1 == V:  # Easy optimization
+            break
+
+        reachable[u] = True
+        for nbr in adj_lists[u]:
+            if not reachable[nbr]:
+                heapq.heappush(pq, _Edge(u, nbr))
+
+    # Done
+    return tree
 
 
 def empty_wt_matrix(V):
