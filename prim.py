@@ -234,7 +234,7 @@ if __name__ == "__main__":
     # Run Prim's Algorithm & print result
     start = 0
     assert 0 <= start < V
-    print(f"Running Prim's Algoritms (start vertex: {start}) ... ",
+    print(f"Running Prim's Algorithm (start vertex: {start}) ... ",
           end="", flush=True)
     tree = prim(adj_lists, wt_matrix, start)
     print("DONE", flush=True)
