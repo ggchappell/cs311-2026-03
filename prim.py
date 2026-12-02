@@ -21,8 +21,8 @@ import heapq  # For .heappush, .heappop
 # 0 .. V-1.
 #
 # A graph is represented by adjacency lists. Adjacency lists are stored
-# in a list of size V, each item of which is a list. Item #i a list of
-# the neighbors of vertex i, in ascending order.
+# in a list of size V, each item of which is a list. Item #i is a list
+# of the neighbors of vertex i, in ascending order.
 #
 # A WEIGHTED GRAPH (weights on edges) is represented by a matrix of
 # weights, possibly along with adjacency lists. The matrix is stored as
