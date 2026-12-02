@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-# short_path.py  UNFINISHED
+# short_path.py
 # Glenn G. Chappell
-# 2026-12-01
+# Started: 2026-12-01
+# Updated: 2026-12-02
 """Shortest Path via Almost-Dijkstra's Algorithm.
 For CS 311 Fall 2026
 Based on prim.py
@@ -61,11 +62,15 @@ def almost_dijkstra(adj_lists, wt_matrix, start):
         def __lt__(self, other):
             """Comparison for Priority Queue."""
 
+            dist_self = distance[self.a]
+            assert dist_self is not None
             wt_self = wt_matrix[self.a][self.b]
             assert wt_self != NO_EDGE
+            dist_other = distance[other.a]
+            assert dist_other is not None
             wt_other = wt_matrix[other.a][other.b]
             assert wt_other != NO_EDGE
-            return wt_self < wt_other
+            return dist_self + wt_self < dist_other + wt_other
 
     assert isinstance(adj_lists, list)
     V = len(adj_lists)  # Number of vertices in graph
@@ -81,13 +86,17 @@ def almost_dijkstra(adj_lists, wt_matrix, start):
     # Set up data
     reachable = [ False for _ in range(V) ]
                # Is each vertex reachable?
+    distance = [ None for _ in range(V) ]
+               # Distance from start; valid if vertex is reachable
     tree = []  # Edges in tree; each is a tuple of vertices: (a, b)
-    pq = []    # Priority Queue of edges; front edge has least cost
+    pq = []    # Priority Queue of edges; front edge has least cost,
+               #  where cost = dist of "near" endpoint + weight of edge
 
     # NOW THE ACTUAL ALGORITHM
 
     # Handle start vertex
     reachable[start] = True
+    distance[start] = 0
     for nbr in adj_lists[start]:
         if not reachable[nbr]:
             heapq.heappush(pq, _Edge(start, nbr))
@@ -108,6 +117,7 @@ def almost_dijkstra(adj_lists, wt_matrix, start):
             break
 
         reachable[u] = True
+        distance[u] = distance[e.a] + wt_matrix[e.a][u]
         for nbr in adj_lists[u]:
             if not reachable[nbr]:
                 heapq.heappush(pq, _Edge(u, nbr))
