@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # prim.py
 # Glenn G. Chappell
-# Started: 2024-11-29
-# Updated: 2024-11-30
+# Started: 2026-11-29
+# Updated: 2026-11-30
 """Prim's Algorithm.
 For CS 311 Fall 2026
 """
