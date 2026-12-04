@@ -8,7 +8,6 @@ For CS 311 Fall 2026
 
 
 import union_find  # For .UF
-import itertools   # For .combinations
 
 
 # CONVENTIONS
@@ -57,13 +56,15 @@ def kruskal(adj_lists, wt_matrix):
 
     # Set up data
     uf = union_find.UF()
-               # Union-Find structure
+                    # Union-Find structure
     for _ in range(V):
         uf.make_set()
-    all_edges = [ (a, b) for a, b in itertools.combinations(range(V), 2)
-                  if wt_matrix[a][b] != NO_EDGE ]
-               # List of all edges in graph
-    tree = []  # Edges in tree
+    all_edges = []  # List of all edges in graph
+    for u, nbrs in enumerate(adj_lists):
+        for v in nbrs:
+            if u < v:
+                all_edges.append((u, v))
+    tree = []       # Edges in tree
 
     # NOW THE ACTUAL ALGORITHM
 
