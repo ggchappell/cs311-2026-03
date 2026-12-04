@@ -1,6 +1,7 @@
-# union_find.py  UNFINISHED
+# union_find.py
 # Glenn G. Chappell
-# 2026-12-03
+# Started: 2026-12-03
+# Updated: 2026-12-04
 """Union-Find, implemented as Disjoint-Set Forest.
 For CS 311 Fall 2026
 """
@@ -31,7 +32,20 @@ class UF:
         assert isinstance(v2, int)
         assert 0 <= v2 < len(self._data)
 
-        # TODO: WRITE THIS!!!
+        root1 = self.find(v1)
+        root2 = self.find(v2)
+        if root1 == root2:
+            return
+
+        # We want to point root of lo-height tree at root of hi-height
+        # tree. Is root1 lo? If so, swap root1, root2.
+        if self._data[root1][1] < self._data[root2][1]:
+            root1, root2 = root2, root1
+
+        # Now point root2 at root1 and set the height for root1.
+        self._data[root2][0] = root1
+        self._data[root1][1] = max(self._data[root1][1],
+                                   self._data[root2][1]+1)
 
     def find(self, v):
         """Find. Return index of given vertex's root.
@@ -41,6 +55,17 @@ class UF:
         assert isinstance(v, int)
         assert 0 <= v < len(self._data)
 
-        # TODO: WRITE THIS!!!
-        return 0  # Dummy
+        # Follow the chain of pointers up to the root.
+        verts_to_update = []  # List of vertices to point at the root.
+        ix = v
+        while (parent := self._data[ix][0]) != ix:
+            verts_to_update.append(ix)
+            ix = parent
+        # Now ix is the root vertex for v.
+
+        # Point all vertices in the chain at the root.
+        for k in verts_to_update:
+            self._data[k][0] = ix
+
+        return ix
 
